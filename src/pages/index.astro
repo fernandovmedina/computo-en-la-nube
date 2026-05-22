@@ -1,0 +1,690 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const actividades = [
+  {
+    archivo: "Act1_FernandoAlejandroVazquezMedina.jpg",
+    nombre: "Actividad 1",
+    tipo: "imagen",
+    descripcion: "Esta actividad trato sobre como funciona un firewall muy por encima",
+  },
+  {
+    archivo: "Act1.4_FernandoVazquez_22050293.jpeg",
+    nombre: "Actividad 1.4",
+    tipo: "imagen",
+    descripcion: "Esta actividad hicimos un mapa mental sobre el computo en la nube, descripcion, caracteristicas, ventajas y desventajas",
+  },
+  {
+    archivo: "Act3_FernandoVazquez_22050293.jpg",
+    nombre: "Actividad 3",
+    tipo: "imagen",
+    descripcion: "Aqui determinamos en que casos combiene utilizar nube privada, compartida o publica",
+  },
+  {
+    archivo: "2.1 Explorar la plataforma AWS - Erick Jimenez .pdf",
+    nombre: "Actividad 2.1 — Explorar la plataforma AWS",
+    tipo: "pdf",
+    descripcion: "Esta actividad consistió en explorar la plataforma AWS y sus servicios básicos.",
+  },
+  {
+    archivo: "2.4 Explorar la plataforma MS Azure - Erick Jimenez 22050669 - Fernando Alejandro Vazquez Medina 22050293 7am.docx.pdf",
+    nombre: "Actividad 2.4 — Explorar la plataforma MS Azure",
+    tipo: "pdf",
+    descripcion: "Esta actividad consistió en explorar la plataforma MS Azure y sus servicios básicos.",
+  },
+  {
+    archivo: "Actividad2.3_Equipo_FernandoVazquez_ErickJimenez.pdf",
+    nombre: "Actividad 2.3 — Equipo",
+    tipo: "pdf",
+    descripcion: "En esta actividad se vio la direferencia entre repositorios privados y publicos, ademas de ver en que casos es mejor utilizar cada uno de ellos",
+  },
+  {
+    archivo: "Act4.5_FernandoAlejandroVazquezMedina_22050293.pdf",
+    nombre: "Actividad 4.5",
+    tipo: "pdf",
+    descripcion: "En esta actividad vimos sobre los comandos dork de google y como pueden ser utilizados para encontrar vulnerabilidades en sitios web, ademas de ver algunos ejemplos de como se utilizan estos comandos",
+  },
+  {
+    archivo: "Actividad4.7_FernandoAlejandroVazquezMedina_22050293.pdf",
+    nombre: "Actividad 4.7",
+    tipo: "pdf",
+    descripcion: "En esta activdad vimos la pagina de overtheweb y como se pueden encontrar vulnerabilidades en sitios web utilizando esta pagina, ademas de ver algunos ejemplos de como se utilizan los comandos de esta pagina",
+  },
+  {
+    archivo: "Actividad4.8_FernandoAlejandroVazquezMedina.pdf",
+    nombre: "Actividad 4.8",
+    tipo: "pdf",
+    descripcion: "En esta actividad vimos las vulnerabilidades mas famosas, como DDos, Ransomware, Phishing, etc. y como estas vulnerabilidades pueden afectar a las empresas y a los usuarios, ademas de ver algunos ejemplos de cada una de estas vulnerabilidades",
+  },
+  {
+    archivo: "Actividad4.9_FernandoAlejandroVazquezMedina22050293.pdf",
+    nombre: "Actividad 4.9",
+    tipo: "pdf",
+    descripcion: "En esta actividad vimos la importancia de la seguridad en la nube y como se pueden proteger los datos y las aplicaciones en la nube, ademas de ver algunos ejemplos de como se pueden proteger los datos y las aplicaciones en la nube",
+  },
+  {
+    archivo: "Actividad4.10_FernandoAlejandroVazquezMedina_22050293.pdf",
+    nombre: "Actividad 4.10",
+    tipo: "pdf",
+    descripcion: "En esta practica utilizamos wireshark para analizar el trafico de red y detectar posibles vulnerabilidades en la red, ademas de ver algunos ejemplos de como se pueden detectar vulnerabilidades utilizando wireshark",
+  },
+  {
+    archivo: "Actividad5.2_FernandoVazquez_ErickJimenez.pdf",
+    nombre: "Actividad 5.2",
+    tipo: "pdf",
+    descripcion: "En esta actividad creamos una propuesta para un proyecto escolar utilizando servicios de aws para una configuracion exacta deacuerdo a las necesidades",
+  },
+  {
+    archivo: "Actividad5.8_FernandoAlejandroVazquezMedina.pdf",
+    nombre: "Actividad 5.8",
+    tipo: "pdf",
+    descripcion: "En esta actividad creamos una VM en azure con ubuntu y desplegamos una app LAMP basica",
+  },
+  {
+    archivo: "Actividad5.9_FernandoAlejandroVazquezMedina.pdf",
+    nombre: "Actividad 5.9",
+    tipo: "pdf",
+    descripcion: "En esta actividad desplegamos la aplicacion de usuarios.zip, y creamos la base de datos configurada exactamente para poder funcionar en produccion",
+  },
+  {
+    archivo: "Actividad5.10_FernandoAlejandroVazquezMedina.pdf",
+    nombre: "Actividad 5.10",
+    tipo: "pdf",
+    descripcion: "En esta actividad utilizamos servicios internos de azure, como sql database, app service, etc. para desplegar la aplicacion de usuarios.zip sin necesidad de configurar una VM, ademas de configurar el dominio y el certificado ssl para que la aplicacion pueda ser accedida desde internet de forma segura",
+  },
+  {
+    archivo: "Portafolio de evidencias.pdf",
+    nombre: "Portafolio de evidencias (documento base)",
+    tipo: "pdf",
+    descripcion: "Documento PDF de referencia con las instrucciones y estructura del portafolio de evidencias proporcionado por el profesor.",
+  },
+];
+---
+
+<Layout>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap');
+
+    :root {
+      --navy:       #0a0f1e;
+      --navy-mid:   #111827;
+      --navy-light: #1a2540;
+      --gold:       #c9a84c;
+      --gold-light: #e8c97a;
+      --cream:      #f5f0e8;
+      --slate:      #94a3b8;
+      --white:      #ffffff;
+      --accent:     #3b82f6;
+      --red:        #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--navy);
+      color: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--navy); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(10,15,30,0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 60px;
+    }
+    .nav-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+    }
+    .nav-links { display: flex; gap: 1.4rem; list-style: none; }
+    .nav-links a {
+      color: var(--slate); text-decoration: none;
+      font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ── Hero / Portada ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; position: relative;
+      padding: 6rem 2rem 4rem; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(201,168,76,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+      background-size: 60px 60px; pointer-events: none;
+    }
+    .institution-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.3);
+      padding: 0.4rem 1rem; border-radius: 999px;
+      font-size: 0.75rem; color: var(--gold-light);
+      letter-spacing: 0.1em; text-transform: uppercase;
+      margin-bottom: 2rem; position: relative; z-index: 1;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 6vw, 4.8rem);
+      font-weight: 900; line-height: 1.1;
+      color: var(--white); position: relative; z-index: 1; margin-bottom: 0.5rem;
+    }
+    .hero-title span { color: var(--gold); display: block; }
+    .hero-subtitle {
+      font-size: 1rem; color: var(--slate);
+      letter-spacing: 0.12em; text-transform: uppercase;
+      margin-bottom: 3rem; position: relative; z-index: 1;
+    }
+    .hero-meta {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1px; background: rgba(201,168,76,0.15);
+      border: 1px solid rgba(201,168,76,0.2); border-radius: 12px;
+      overflow: hidden; max-width: 700px; width: 100%;
+      position: relative; z-index: 1;
+    }
+    .meta-item { background: var(--navy-mid); padding: 1.2rem 1.5rem; text-align: left; }
+    .meta-label { font-size: 0.65rem; color: var(--gold); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.3rem; }
+    .meta-value { font-size: 0.9rem; color: var(--cream); font-weight: 500; }
+    .scroll-cue {
+      position: absolute; bottom: 2rem;
+      display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+      color: var(--slate); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+      z-index: 1; animation: bounce 2s ease-in-out infinite;
+    }
+    .scroll-cue svg { width: 20px; height: 20px; stroke: var(--gold); }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(6px); }
+    }
+
+    /* ── Sections ── */
+    section { max-width: 1100px; margin: 0 auto; padding: 5rem 2rem; }
+    .section-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 3rem; }
+    .section-num {
+      font-family: 'DM Mono', monospace; font-size: 0.75rem; color: var(--gold);
+      border: 1px solid rgba(201,168,76,0.4); padding: 0.2rem 0.6rem; border-radius: 4px;
+    }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.5rem, 3vw, 2.2rem); color: var(--white); }
+    .section-line { flex: 1; height: 1px; background: linear-gradient(90deg, rgba(201,168,76,0.4), transparent); }
+
+    /* ── Índice ── */
+    .index-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.75rem; }
+    .index-item {
+      background: var(--navy-mid); border: 1px solid rgba(201,168,76,0.1);
+      border-radius: 8px; padding: 1rem 1.2rem; text-decoration: none; color: var(--cream);
+      transition: border-color 0.2s, background 0.2s;
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .index-item:hover { border-color: var(--gold); background: var(--navy-light); }
+    .index-num { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--gold); min-width: 1.5rem; }
+    .index-text { font-size: 0.85rem; }
+
+    /* ── Prose card ── */
+    .prose-card {
+      background: var(--navy-mid); border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 12px; padding: 2rem 2.5rem;
+      line-height: 1.8; color: #c8d0e0; font-size: 0.95rem;
+    }
+    .prose-card p + p { margin-top: 1rem; }
+    .prose-card ul { margin: 1rem 0 1rem 1.5rem; display: flex; flex-direction: column; gap: 0.4rem; }
+    .prose-card li { color: #c8d0e0; font-size: 0.9rem; }
+    .prose-card strong { color: var(--gold-light); font-weight: 500; }
+
+    /* ── Objetivos ── */
+    .obj-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: 1.5rem; }
+    .obj-item {
+      display: flex; gap: 1rem; align-items: flex-start;
+      background: var(--navy-light); border: 1px solid rgba(201,168,76,0.1);
+      border-radius: 8px; padding: 1rem 1.2rem;
+    }
+    .obj-icon { font-size: 1.2rem; min-width: 1.5rem; }
+    .obj-text { font-size: 0.9rem; color: #c8d0e0; line-height: 1.6; }
+
+    /* ── Actividades grid ── */
+    .acts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.5rem;
+    }
+    .act-card {
+      background: var(--navy-mid);
+      border: 1px solid rgba(201,168,76,0.12);
+      border-radius: 12px; overflow: hidden;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+      display: flex; flex-direction: column;
+    }
+    .act-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(201,168,76,0.45);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+    }
+
+    /* card header */
+    .act-card-header {
+      padding: 0.9rem 1.2rem 0.7rem;
+      border-bottom: 1px solid rgba(201,168,76,0.08);
+      display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;
+    }
+    .act-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; color: var(--white); flex: 1;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .act-badge {
+      font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 0.2rem 0.55rem; border-radius: 4px; white-space: nowrap;
+    }
+    .badge-img  { color: #4ade80; background: rgba(74,222,128,0.1); border: 1px solid rgba(74,222,128,0.25); }
+    .badge-pdf  { color: #f87171; background: rgba(248,113,113,0.1); border: 1px solid rgba(248,113,113,0.25); }
+
+    /* image preview */
+    .act-img-wrap {
+      width: 100%; aspect-ratio: 16/9;
+      overflow: hidden; background: var(--navy);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .act-img-wrap img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.4s;
+    }
+    .act-card:hover .act-img-wrap img { transform: scale(1.04); }
+
+    /* pdf preview */
+    .act-pdf-icon {
+      width: 100%; padding: 2rem 0; background: rgba(248,113,113,0.04);
+      display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
+    }
+    .act-pdf-icon svg { width: 48px; height: 48px; color: #f87171; }
+    .act-pdf-label { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--slate); }
+
+    /* card body */
+    .act-card-body { padding: 1rem 1.2rem 1.4rem; flex: 1; display: flex; flex-direction: column; gap: 0.9rem; }
+    .act-desc {
+      font-size: 0.85rem; color: #b0bdd0; line-height: 1.7;
+      background: rgba(201,168,76,0.04);
+      border-left: 2px solid rgba(201,168,76,0.3);
+      padding: 0.6rem 0.8rem; border-radius: 0 6px 6px 0;
+    }
+    .act-filename {
+      font-family: 'DM Mono', monospace; font-size: 0.68rem; color: var(--slate);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .act-btn {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.5rem 1.1rem; border-radius: 6px; font-size: 0.78rem;
+      text-decoration: none; font-weight: 500; transition: opacity 0.2s;
+      align-self: flex-start; margin-top: auto;
+    }
+    .act-btn:hover { opacity: 0.82; }
+    .btn-img { background: rgba(74,222,128,0.15); color: #4ade80; border: 1px solid rgba(74,222,128,0.3); }
+    .btn-pdf { background: rgba(248,113,113,0.15); color: #f87171; border: 1px solid rgba(248,113,113,0.3); }
+
+    /* ── Reflexión ── */
+    .reflection-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    .reflection-item {
+      background: var(--navy-mid); border: 1px solid rgba(201,168,76,0.12);
+      border-radius: 10px; padding: 1.5rem;
+    }
+    .reflection-icon { font-size: 1.8rem; margin-bottom: 0.8rem; }
+    .reflection-label { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+    .reflection-text { font-size: 0.88rem; color: #c8d0e0; line-height: 1.7; }
+
+    /* ── Conclusión ── */
+    .conclusion-block {
+      background: linear-gradient(135deg, var(--navy-mid) 0%, var(--navy-light) 100%);
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: 16px; padding: 3rem; text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .conclusion-block::before {
+      content: '"';
+      font-family: 'Playfair Display', serif; font-size: 12rem;
+      color: rgba(201,168,76,0.06);
+      position: absolute; top: -2rem; left: 1rem;
+      line-height: 1; pointer-events: none;
+    }
+    .conclusion-text {
+      font-family: 'Playfair Display', serif; font-size: 1.15rem;
+      color: var(--cream); line-height: 1.8;
+      max-width: 700px; margin: 0 auto 1.5rem;
+      position: relative; z-index: 1;
+    }
+    .conclusion-sig {
+      font-family: 'DM Mono', monospace; font-size: 0.75rem;
+      color: var(--gold); letter-spacing: 0.15em;
+      position: relative; z-index: 1;
+    }
+
+    /* ── Divider ── */
+    .divider {
+      max-width: 1100px; margin: 0 auto; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(201,168,76,0.2), transparent);
+    }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid rgba(201,168,76,0.15);
+      padding: 2rem; text-align: center; color: var(--slate); font-size: 0.8rem;
+    }
+
+    /* ── Animations ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-content > * { animation: fadeUp 0.7s ease both; }
+    .hero-content > *:nth-child(1) { animation-delay: 0.1s; }
+    .hero-content > *:nth-child(2) { animation-delay: 0.25s; }
+    .hero-content > *:nth-child(3) { animation-delay: 0.4s; }
+    .hero-content > *:nth-child(4) { animation-delay: 0.55s; }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hero-meta { grid-template-columns: 1fr 1fr; }
+      .acts-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+
+  <!-- ── NAVEGACIÓN ── -->
+  <nav>
+    <div class="nav-brand">Portafolio · CNube</div>
+    <ul class="nav-links">
+      <li><a href="#indice">Índice</a></li>
+      <li><a href="#introduccion">Intro</a></li>
+      <li><a href="#objetivos">Objetivos</a></li>
+      <li><a href="#actividades">Actividades</a></li>
+      <li><a href="#reflexion">Reflexión</a></li>
+      <li><a href="#conclusion">Conclusión</a></li>
+    </ul>
+  </nav>
+
+  <!-- ══════════════════════════════════════════════
+       1. PORTADA / HERO
+  ══════════════════════════════════════════════ -->
+  <div class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-content" style="position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;">
+      <div class="institution-badge">🎓 TecNM · Campus Saltillo · Sistemas</div>
+
+      <h1 class="hero-title">
+        Portafolio de<br>
+        <span>Cómputo en la Nube</span>
+      </h1>
+
+      <p class="hero-subtitle">Evidencias de Aprendizaje · 2026</p>
+
+      <div class="hero-meta">
+        <div class="meta-item">
+          <div class="meta-label">Alumno</div>
+          <div class="meta-value">Fernando Alejandro Vázquez Medina</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Matrícula</div>
+          <div class="meta-value" style="font-family:'DM Mono',monospace;">22050293</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Profesor</div>
+          <div class="meta-value">Miguel Salazar del Bosque</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Fecha</div>
+          <div class="meta-value" style="font-family:'DM Mono',monospace;">05 / 2026</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-cue">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 5v14M5 12l7 7 7-7"/>
+      </svg>
+      Explorar
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ══════════════════════════════════════════════
+       2. ÍNDICE
+  ══════════════════════════════════════════════ -->
+  <section id="indice">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2 class="section-title">Índice</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="index-grid">
+      <a href="#introduccion"  class="index-item"><span class="index-num">02</span><span class="index-text">Introducción</span></a>
+      <a href="#objetivos"     class="index-item"><span class="index-num">03</span><span class="index-text">Objetivos</span></a>
+      <a href="#actividades"   class="index-item"><span class="index-num">04</span><span class="index-text">Actividades y evidencias</span></a>
+      {actividades.map((act, i) => (
+        <a href={`#act-${i}`} class="index-item">
+          <span class="index-num">{`4.${i + 1}`}</span>
+          <span class="index-text">{act.nombre}</span>
+        </a>
+      ))}
+      <a href="#reflexion"  class="index-item"><span class="index-num">05</span><span class="index-text">Reflexión final</span></a>
+      <a href="#conclusion" class="index-item"><span class="index-num">06</span><span class="index-text">Conclusión</span></a>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ══════════════════════════════════════════════
+       3. INTRODUCCIÓN
+  ══════════════════════════════════════════════ -->
+  <section id="introduccion">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Introducción</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="prose-card">
+      <p>
+        El presente portafolio de evidencias corresponde a la materia de <strong>Cómputo en la Nube</strong>,
+        cursada durante el semestre 2026 en el Tecnológico Nacional de México, Campus Saltillo, en la carrera
+        de Ingeniería en Sistemas Computacionales.
+      </p>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       4. OBJETIVOS
+  ══════════════════════════════════════════════ -->
+  <section id="objetivos">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Objetivos</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="prose-card">
+      <p><strong>Objetivo general:</strong></p>
+      <p>
+        Comprender los fundamentos, modelos de servicio, plataformas y herramientas del cómputo en la nube,
+        así como desarrollar habilidades prácticas para el diseño, despliegue y administración de soluciones
+        basadas en infraestructura cloud.
+      </p>
+    </div>
+  </section>
+	
+  <!-- ══════════════════════════════════════════════
+       5. ACTIVIDADES Y EVIDENCIAS
+  ══════════════════════════════════════════════ -->
+  <section id="actividades">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Actividades y Evidencias</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="acts-grid">
+      {actividades.map((act, i) => (
+        <div class="act-card" id={`act-${i}`}>
+
+          {/* ── Card header ── */}
+          <div class="act-card-header">
+            <span class="act-name" title={act.nombre}>{act.nombre}</span>
+            {act.tipo === "imagen"
+              ? <span class="act-badge badge-img">Imagen</span>
+              : <span class="act-badge badge-pdf">PDF</span>
+            }
+          </div>
+
+          {/* ── Preview ── */}
+          {act.tipo === "imagen" ? (
+            <div class="act-img-wrap">
+              <img
+                src={`/${act.archivo}`}
+                alt={act.nombre}
+                loading="lazy"
+              />
+            </div>
+          ) : (
+            <div class="act-pdf-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="9" y1="13" x2="15" y2="13"/>
+                <line x1="9" y1="17" x2="12" y2="17"/>
+              </svg>
+              <span class="act-pdf-label">{act.archivo.split('/').pop()}</span>
+            </div>
+          )}
+
+          {/* ── Body ── */}
+          <div class="act-card-body">
+            <p class="act-desc">{act.descripcion}</p>
+            <span class="act-filename" title={act.archivo}>📎 {act.archivo}</span>
+
+            {act.tipo === "imagen" ? (
+              <a
+                href={`/${act.archivo}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="act-btn btn-img"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                  <polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+                </svg>
+                Ver imagen completa
+              </a>
+            ) : (
+              <a
+                href={`/${act.archivo}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="act-btn btn-pdf"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                  <polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+                </svg>
+                Abrir PDF
+              </a>
+            )}
+          </div>
+
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ══════════════════════════════════════════════
+       6. REFLEXIÓN FINAL
+  ══════════════════════════════════════════════ -->
+  <section id="reflexion">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2 class="section-title">Reflexión Final</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="reflection-grid">
+      <div class="reflection-item">
+        <div class="reflection-icon">📚</div>
+        <div class="reflection-label">Lo aprendido</div>
+        <div class="reflection-text">
+          Lo principalmente aprendido en este curso no fue nube, sino herramientas que habia querido utilizar pero no me habia dado
+					el tiempo de empezar a aprenderlas, como wireshark, que ahora la utilizo dia a dia con otras herramientas de pentesting,
+					como lo son sqlmap, nmap, burpsuite, etc.
+        </div>
+      </div>
+      <div class="reflection-item">
+        <div class="reflection-icon">💪</div>
+        <div class="reflection-label">Fortalezas identificadas</div>
+        <div class="reflection-text">
+          Me senti con capacidad para investigar sobre temas los cuales no conocia, pero me interan, ya que yo me enfoco mucho
+					en el lado del servidor como backend, utilizo lenguaje de programacion golang, por lo cual utilizo mas gcp o aws,
+					y como server utilizo linux, por lo cual me senti confiado y entregaba tareas el ultimo dia de su fecha de entrega, ya
+					que sabia que las haria rapidamente
+        </div>
+      </div>
+      <div class="reflection-item">
+        <div class="reflection-icon">🎯</div>
+        <div class="reflection-label">Áreas de oportunidad</div>
+        <div class="reflection-text">
+          Profundizar en Kubernetes y orquestación de contenedores a escala, mejorar conocimientos en
+          infraestructura como código (Terraform, CloudFormation) y explorar más la observabilidad
+          en sistemas distribuidos.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ══════════════════════════════════════════════
+       7. CONCLUSIÓN
+  ══════════════════════════════════════════════ -->
+  <section id="conclusion">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <h2 class="section-title">Conclusión</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="conclusion-block">
+      <p class="conclusion-text">
+        Este portafolio de evidencias demuestra todo mi trabajo durante el curso, y aunque me faltaron actividades por entregar debido
+				a que empeze con las residencias antes de tiempo, he podido aplicar pocos temas que hemos visto en clases en mi residencia,
+				estoy haciendo un erp a la medida para una empresa en ramos, y utilize servicios de nube en azure para el despliegue de la
+				misma.
+      </p>
+      <div class="conclusion-sig">
+        Fernando A. Vázquez Medina · 22050293 · Mayo 2026
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <p>
+      Portafolio de Evidencias · Cómputo en la Nube · TecNM Campus Saltillo ·
+      Fernando Alejandro Vázquez Medina
+      <span style="font-family:'DM Mono',monospace;">(22050293)</span> ·
+      Prof. Miguel Salazar del Bosque · Mayo 2026
+    </p>
+  </footer>
+
+</Layout>
